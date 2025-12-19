@@ -63,3 +63,7 @@ versionCheck:
 nodeSelector: {}
 tolerations: []
 affinity: {}
+
+podSecurityContext: {}
+
+securityContext: {}
