@@ -39,6 +39,10 @@ spec:
             {{- toYaml . | nindent 12 }}
           {{- end }}
           workingDir: /tmp
+          command:
+            - /home/haro/.venv/bin/python
+          args:
+            - /app/main.py
           volumeMounts:
             - name: tmp
               mountPath: /tmp
