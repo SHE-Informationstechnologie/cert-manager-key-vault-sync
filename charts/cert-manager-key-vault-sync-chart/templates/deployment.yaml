@@ -27,6 +27,9 @@ spec:
       securityContext:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir: {}
       containers:
         - name: cert-manager-key-vault-sync
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -35,6 +38,10 @@ spec:
           securityContext:
             {{- toYaml . | nindent 12 }}
           {{- end }}
+          workingDir: /tmp
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           ports:
             - name: metrics
               containerPort: 8000
@@ -48,6 +55,8 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.namespace
+            - name: TMPDIR
+              value: /tmp
             - name: CERT_NAME_FILTER
               value: "{{ .Values.certificates.filter | default "*" }}"
             - name: AZURE_KEY_VAULT_NAME
